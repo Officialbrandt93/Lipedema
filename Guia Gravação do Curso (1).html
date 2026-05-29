@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Gravação — Protocolo Lipedema</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0f0a0b;
+  --surface: #1a1214;
+  --surface2: #221619;
+  --border: rgba(210,160,140,0.12);
+  --border2: rgba(210,160,140,0.22);
+  --rose: #e8957a;
+  --rose-dim: #c4725a;
+  --gold: #d4a96a;
+  --gold-dim: #b88a4a;
+  --cream: #f0e8df;
+  --text: #ede0d8;
+  --text-mid: #b89a8e;
+  --text-dim: #7a5e55;
+  --green: #7ab89a;
+  --green-bg: rgba(122,184,154,0.08);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── COVER ── */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 64px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border2);
+}
+
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(232,149,122,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(212,169,106,0.05) 0%, transparent 70%);
+}
+
+.cover-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(210,160,140,0.03) 0px,
+      rgba(210,160,140,0.03) 1px,
+      transparent 1px,
+      transparent 80px
+    );
+}
+
+.cover-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 28px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cover-tag::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--rose);
+}
+
+.cover h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--cream);
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.cover h1 em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.cover-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-mid);
+  margin-bottom: 48px;
+  position: relative;
+}
+
+.cover-stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.cover-divider {
+  width: 48px;
+  height: 1px;
+  background: var(--border2);
+  margin: 0 16px;
+  align-self: center;
+}
+
+.cover-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 64px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cover-scroll::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--text-dim);
+}
+
+/* ── INTRO BAR ── */
+.intro-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 64px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.intro-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-mid);
+}
+.intro-bar-item strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.intro-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+  flex-shrink: 0;
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+  margin-bottom: 48px;
+}
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--rose-dim);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(--rose); }
+.section-desc {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-mid);
+  max-width: 600px;
+  line-height: 1.75;
+}
+
+/* ── ARC ── */
+.arc-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  margin-bottom: 80px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.arc-phase {
+  padding: 24px 20px;
+  background: var(--surface);
+  text-align: center;
+  position: relative;
+  transition: background 0.2s;
+}
+.arc-phase:hover { background: var(--surface2); }
+.arc-phase::after {
+  content: '→';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  font-size: 14px;
+  z-index: 2;
+}
+.arc-phase:last-child::after { display: none; }
+
+.arc-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  color: var(--rose);
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.arc-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+.arc-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+.arc-verb {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ── MODULE CARDS ── */
+.module {
+  margin-bottom: 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.module:hover { border-color: var(--border2); }
+
+.module-header {
+  padding: 28px 32px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface);
+  transition: background 0.2s;
+}
+.module-header:hover { background: var(--surface2); }
+
+.module-num-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.module-meta { flex: 1; }
+
+.module-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.module-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.module-desc {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.module-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.module-duration {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+.module-aulas {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+.module-toggle {
+  font-size: 18px;
+  color: var(--text-dim);
+  transition: transform 0.3s;
+  margin-top: 4px;
+}
+.module.open .module-toggle { transform: rotate(180deg); }
+
+.module-body {
+  display: none;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.module.open .module-body { display: block; }
+
+.lesson-list { padding: 8px 0; }
+
+.lesson {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 32px;
+  border-bottom: 1px solid rgba(210,160,140,0.06);
+  transition: background 0.15s;
+}
+.lesson:last-child { border-bottom: none; }
+.lesson:hover { background: rgba(232,149,122,0.03); }
+
+.lesson-num {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+.lesson-title {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.lesson-dur {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  background: rgba(210,160,140,0.07);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* MODULE COLORS */
+.m0 { --mc: #9ab8d4; --mc-bg: rgba(154,184,212,0.1); }
+.m1 { --mc: var(--rose); --mc-bg: rgba(232,149,122,0.1); }
+.m2 { --mc: #d47a6a; --mc-bg: rgba(212,122,106,0.1); }
+.m3 { --mc: var(--gold); --mc-bg: rgba(212,169,106,0.1); }
+.m4 { --mc: var(--green); --mc-bg: rgba(122,184,154,0.1); }
+.m5 { --mc: #c4a0d4; --mc-bg: rgba(196,160,212,0.1); }
+.m6 { --mc: #d4c06a; --mc-bg: rgba(212,192,106,0.1); }
+
+.module-num-badge { background: var(--mc-bg); color: var(--mc); }
+.module-tag { color: var(--mc); }
+.module-duration { color: var(--mc); }
+
+/* ── BONUS ── */
+.bonus-section {
+  margin-top: 64px;
+  padding: 48px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+}
+
+.bonus-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.bonus-title em { font-style: italic; color: var(--gold); }
+.bonus-sub {
+  font-size: 13px;
+  color: var(--text-mid);
+  margin-bottom: 32px;
+}
+
+.bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.bonus-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.bonus-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+.bonus-icon { font-size: 24px; margin-bottom: 12px; display: block; }
+.bonus-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.bonus-desc { font-size: 12px; color: var(--text-dim); line-height: 1.55; }
+.bonus-badge {
+  margin-top: 12px;
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(212,169,106,0.12);
+  color: var(--gold);
+}
+
+/* ── TOTALS ── */
+.totals {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.total-item {
+  background: var(--surface);
+  padding: 32px 28px;
+  text-align: center;
+}
+.total-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.total-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── TIPS ── */
+.tips {
+  margin-top: 64px;
+}
+.tips-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+.tips-title em { font-style: italic; color: var(--rose); }
+
+.tip {
+  display: flex;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--rose);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: border-left-color 0.2s;
+}
+.tip:hover { border-left-color: var(--gold); }
+.tip-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-dim);
+  line-height: 1;
+  flex-shrink: 0;
+  padding-top: 4px;
+  width: 32px;
+}
+.tip-content h4 {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+.tip-content p {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 80px;
+  padding: 40px 64px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: gap;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: var(--text-mid);
+  font-style: italic;
+}
+.footer-note { font-size: 12px; color: var(--text-dim); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .cover { padding: 60px 28px; }
+  .cover-scroll { left: 28px; }
+  .intro-bar { padding: 20px 28px; gap: 20px; }
+  .main { padding: 48px 20px; }
+  .arc-container { grid-template-columns: 1fr; }
+  .arc-phase::after { display: none; }
+  .module-header { padding: 20px; gap: 16px; }
+  .lesson { padding: 12px 20px; grid-template-columns: 32px 1fr auto; }
+  .bonus-section { padding: 28px 20px; }
+  .totals { grid-template-columns: repeat(2, 1fr); }
+  .footer { padding: 32px 20px; flex-direction: column; gap: 12px; text-align: center; }
+  .cover-stats { gap: 28px; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cover > * { animation: fadeUp 0.7s ease both; }
+.cover > *:nth-child(2) { animation-delay: 0.1s; }
+.cover > *:nth-child(3) { animation-delay: 0.2s; }
+.cover > *:nth-child(4) { animation-delay: 0.3s; }
+.cover > *:nth-child(5) { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-lines"></div>
+  <div class="cover-tag">Guia de Gravação · Documento Interno</div>
+  <h1>Protocolo<br><em>Lipedema</em></h1>
+  <p class="cover-sub">Tratamento pelo caminho da alimentação</p>
+  <div class="cover-stats">
+    <div class="stat">
+      <span class="stat-value">7</span>
+      <span class="stat-label">Módulos</span>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="stat">
+      <span class="stat-value">41</span>
+      <span class="stat-label">Aulas</span>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="stat">
+      <span class="stat-value">~7h30</span>
+      <span class="stat-label">de conteúdo</span>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="stat">
+      <span class="stat-value">6+</span>
+      <span class="stat-label">Bônus</span>
+    </div>
+  </div>
+  <div class="cover-scroll">Role para ver os módulos</div>
+</section>
+
+<!-- INTRO BAR -->
+<div class="intro-bar">
+  <div class="intro-bar-item"><span class="intro-dot"></span> <span>Formato: <strong>Videoaulas gravadas + PDFs de apoio</strong></span></div>
+  <div class="intro-bar-item"><span class="intro-dot"></span> <span>Público: <strong>Todos os níveis — da leiga à avançada</strong></span></div>
+  <div class="intro-bar-item"><span class="intro-dot"></span> <span>Plataforma: <strong>Hotmart / Kiwify</strong></span></div>
+  <div class="intro-bar-item"><span class="intro-dot"></span> <span>Mercado: <strong>Brasil 🇧🇷 + Internacional 🌍</strong></span></div>
+</div>
+
+<div class="main">
+
+  <!-- ARCO -->
+  <div class="section-header">
+    <div class="section-eyebrow">A Lógica do Curso</div>
+    <h2 class="section-title">O Arco de <em>Transformação</em></h2>
+    <p class="section-desc">Cada módulo conduz a aluna por uma jornada progressiva — do entendimento ao domínio. Ela não compra informação, compra uma transformação com começo, meio e fim.</p>
+  </div>
+
+  <div class="arc-container">
+    <div class="arc-phase">
+      <div class="arc-num">FASE 1</div>
+      <span class="arc-icon">🧠</span>
+      <div class="arc-name">Entender</div>
+      <div class="arc-verb">ela finalmente compreende</div>
+    </div>
+    <div class="arc-phase">
+      <div class="arc-num">FASE 2</div>
+      <span class="arc-icon">🚫</span>
+      <div class="arc-name">Desintoxicar</div>
+      <div class="arc-verb">ela elimina o que agrava</div>
+    </div>
+    <div class="arc-phase">
+      <div class="arc-num">FASE 3</div>
+      <span class="arc-icon">🌿</span>
+      <div class="arc-name">Nutrir</div>
+      <div class="arc-verb">ela constrói o que cura</div>
+    </div>
+    <div class="arc-phase">
+      <div class="arc-num">FASE 4</div>
+      <span class="arc-icon">🗓️</span>
+      <div class="arc-name">Sustentar</div>
+      <div class="arc-verb">ela torna a rotina possível</div>
+    </div>
+    <div class="arc-phase">
+      <div class="arc-num">FASE 5</div>
+      <span class="arc-icon">🚀</span>
+      <div class="arc-name">Evoluir</div>
+      <div class="arc-verb">ela aprofunda para sempre</div>
+    </div>
+  </div>
+
+  <!-- MODULES -->
+  <div class="section-header">
+    <div class="section-eyebrow">Estrutura Completa</div>
+    <h2 class="section-title">Módulos & <em>Aulas</em></h2>
+    <p class="section-desc">Clique em cada módulo para ver as aulas detalhadas. Este é o roteiro de gravação — siga a ordem para garantir a progressão da aluna.</p>
+  </div>
+
+  <!-- M0 -->
+  <div class="module m0">
+    <div class="module-header">
+      <div class="module-num-badge">0</div>
+      <div class="module-meta">
+        <div class="module-tag">Onboarding · Módulo Especial</div>
+        <div class="module-title">Bem-vinda ao Protocolo</div>
+        <div class="module-desc">Acolhimento emocional antes de começar. Retém a aluna nos primeiros 7 dias — onde a maioria abandona.</div>
+      </div>
+      <div class="module-info">
+        <div class="module-duration">~23 min</div>
+        <div class="module-aulas">4 aulas</div>
+        <div class="module-toggle">▾</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-num">0.1</span><span class="lesson-title">Você não está sozinha — a carta da especialista</span><span class="lesson-dur">5–8 min</span></div>
+        <div class="lesson"><span class="lesson-num">0.2</span><span class="lesson-title">Como usar este protocolo (do seu jeito, no seu ritmo)</span><span class="lesson-dur">5 min</span></div>
+        <div class="lesson"><span class="lesson-num">0.3</span><span class="lesson-title">O que esperar em cada fase — sua linha do tempo de resultados</span><span class="lesson-dur">8 min</span></div>
+        <div class="lesson"><span class="lesson-num">0.4</span><span class="lesson-title">Antes de começar: como fazer seu autorregistro inicial</span><span class="lesson-dur">5 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1 -->
+  <div class="module m1">
+    <div class="module-header">
+      <div class="module-num-badge">1</div>
+      <div class="module-meta">
+        <div class="module-tag">Fase 1 — Entender</div>
+        <div class="module-title">Entendendo o Lipedema de Uma Vez por Todas</div>
+        <div class="module-desc">A aluna precisa entender o porquê antes de mudar qualquer coisa. Sem isso, ela abandona na primeira semana difícil.</div>
+      </div>
+      <div class="module-info">
+        <div class="module-duration">~66 min</div>
+        <div class="module-aulas">6 aulas</div>
+        <div class="module-toggle">▾</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-num">1.1</span><span class="lesson-title">O que é lipedema — e o que ele NÃO é (acabando com os mitos)</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">1.2</span><span class="lesson-title">Por que dieta comum não funciona para lipedema</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">1.3</span><span class="lesson-title">A inflamação como raiz do problema — entendendo seu corpo</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">1.4</span><span class="lesson-title">O papel dos hormônios — por que cada fase da vida piora o quadro</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">1.5</span><span class="lesson-title">Como a alimentação age diretamente no tecido do lipedema</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">1.6</span><span class="lesson-title">Identificando seu estágio e seus gatilhos alimentares</span><span class="lesson-dur">10 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2 -->
+  <div class="module m2">
+    <div class="module-header">
+      <div class="module-num-badge">2</div>
+      <div class="module-meta">
+        <div class="module-tag">Fase 2 — Desintoxicar</div>
+        <div class="module-title">O que Está Inflamando Seu Corpo (e Você Não Sabe)</div>
+        <div class="module-desc">Grande impacto emocional. A aluna descobre que alimentos "saudáveis" podem estar agravando o lipedema. O famoso momento "aha".</div>
+      </div>
+      <div class="module-info">
+        <div class="module-duration">~67 min</div>
+        <div class="module-aulas">6 aulas</div>
+        <div class="module-toggle">▾</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-num">2.1</span><span class="lesson-title">Os 10 alimentos que inflamam o lipedema — lista definitiva</span><span class="lesson-dur">15 min</span></div>
+        <div class="lesson"><span class="lesson-num">2.2</span><span class="lesson-title">Glúten e lipedema — o que a ciência diz</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">2.3</span><span class="lesson-title">Açúcar, frutose e adoçantes — qual o real impacto</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">2.4</span><span class="lesson-title">Laticínios, óleos vegetais e ultraprocessados — entendendo os vilões</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">2.5</span><span class="lesson-title">Álcool, cafeína e sal — como modulá-los sem sofrimento</span><span class="lesson-dur">8 min</span></div>
+        <div class="lesson"><span class="lesson-num">2.6</span><span class="lesson-title">Como fazer a "limpeza" sem sofrimento — o protocolo de transição</span><span class="lesson-dur">12 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 -->
+  <div class="module m3">
+    <div class="module-header">
+      <div class="module-num-badge">3</div>
+      <div class="module-meta">
+        <div class="module-tag">Fase 3 — Nutrir · Coração do Protocolo</div>
+        <div class="module-title">A Alimentação que Trata o Lipedema</div>
+        <div class="module-desc">O módulo mais denso e mais valioso. Aqui está o "como fazer" real — o protocolo próprio da especialista. Deve ser prático, visual e com exemplos concretos.</div>
+      </div>
+      <div class="module-info">
+        <div class="module-duration">~101 min</div>
+        <div class="module-aulas">8 aulas</div>
+        <div class="module-toggle">▾</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-num">3.1</span><span class="lesson-title">Os princípios do Protocolo [Nome da Expert] — a lógica por trás</span><span class="lesson-dur">15 min</span></div>
+        <div class="lesson"><span class="lesson-num">3.2</span><span class="lesson-title">Alimentos antiinflamatórios para lipedema — a lista completa</span><span class="lesson-dur">15 min</span></div>
+        <div class="lesson"><span class="lesson-num">3.3</span><span class="lesson-title">Proteínas e lipedema — quanto, quais e quando comer</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">3.4</span><span class="lesson-title">Gorduras boas — as aliadas que ninguém te contou</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">3.5</span><span class="lesson-title">Carboidratos — os que ajudam e os que destroem</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">3.6</span><span class="lesson-title">Fitoterápicos, chás e suplementos com evidência para lipedema</span><span class="lesson-dur">15 min</span></div>
+        <div class="lesson"><span class="lesson-num">3.7</span><span class="lesson-title">Hidratação terapêutica — água, eletrólitos e drenagem natural</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">3.8</span><span class="lesson-title">Intestino e lipedema — por que o microbioma muda tudo</span><span class="lesson-dur">12 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4 -->
+  <div class="module m4">
+    <div class="module-header">
+      <div class="module-num-badge">4</div>
+      <div class="module-meta">
+        <div class="module-tag">Fase 4 — Sustentar</div>
+        <div class="module-title">Montando Sua Rotina Alimentar na Prática</div>
+        <div class="module-desc">Teoria vira vida real. A aluna aprende a aplicar em casa, com praticidade. Este módulo é o que diferencia um curso que as pessoas apenas assistem de um que elas realmente completam.</div>
+      </div>
+      <div class="module-info">
+        <div class="module-duration">~81 min</div>
+        <div class="module-aulas">7 aulas</div>
+        <div class="module-toggle">▾</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-num">4.1</span><span class="lesson-title">Como montar seu prato antiinflamatório — método visual simples</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">4.2</span><span class="lesson-title">Plano alimentar de 4 semanas — semana a semana</span><span class="lesson-dur">15 min</span></div>
+        <div class="lesson"><span class="lesson-num">4.3</span><span class="lesson-title">Como ler rótulos e fazer compras certas no supermercado</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">4.4</span><span class="lesson-title">Receitas práticas para o dia a dia — café, almoço e jantar</span><span class="lesson-dur">20 min</span></div>
+        <div class="lesson"><span class="lesson-num">4.5</span><span class="lesson-title">Como comer fora de casa sem sabotar o protocolo</span><span class="lesson-dur">8 min</span></div>
+        <div class="lesson"><span class="lesson-num">4.6</span><span class="lesson-title">Lipedema e fim de semana — como manter sem enlouquecer</span><span class="lesson-dur">8 min</span></div>
+        <div class="lesson"><span class="lesson-num">4.7</span><span class="lesson-title">O que fazer quando errar — sem culpa, com estratégia</span><span class="lesson-dur">8 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5 -->
+  <div class="module m5">
+    <div class="module-header">
+      <div class="module-num-badge">5</div>
+      <div class="module-meta">
+        <div class="module-tag">Fase 4 — Sustentar · Diferencial Competitivo</div>
+        <div class="module-title">Fases da Vida & Situações Especiais</div>
+        <div class="module-desc">Converte compradoras céticas porque fala diretamente com as situações específicas da vida delas. Nenhum curso genérico faz isso.</div>
+      </div>
+      <div class="module-info">
+        <div class="module-duration">~56 min</div>
+        <div class="module-aulas">5 aulas</div>
+        <div class="module-toggle">▾</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-num">5.1</span><span class="lesson-title">Lipedema e menopausa — protocolo específico</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">5.2</span><span class="lesson-title">Lipedema na gestação e pós-parto</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">5.3</span><span class="lesson-title">Lipedema e síndrome metabólica / resistência à insulina</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">5.4</span><span class="lesson-title">Lipedema e hipotireoidismo — o que mudar na alimentação</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">5.5</span><span class="lesson-title">Como lidar com ansiedade e compulsão alimentar no lipedema</span><span class="lesson-dur">12 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M6 -->
+  <div class="module m6">
+    <div class="module-header">
+      <div class="module-num-badge">6</div>
+      <div class="module-meta">
+        <div class="module-tag">Fase 5 — Evoluir · Upsell Natural</div>
+        <div class="module-title">Aprofundando os Resultados</div>
+        <div class="module-desc">Para as alunas que querem ir além. Cria percepção de valor altíssima e abre porta para mentoria e produto avançado.</div>
+      </div>
+      <div class="module-info">
+        <div class="module-duration">~54 min</div>
+        <div class="module-aulas">5 aulas</div>
+        <div class="module-toggle">▾</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="lesson-list">
+        <div class="lesson"><span class="lesson-num">6.1</span><span class="lesson-title">Jejum intermitente e lipedema — funciona? Como aplicar com segurança?</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">6.2</span><span class="lesson-title">A combinação alimentação + drenagem + movimento</span><span class="lesson-dur">10 min</span></div>
+        <div class="lesson"><span class="lesson-num">6.3</span><span class="lesson-title">Exames que você deve pedir ao médico — e o que observar</span><span class="lesson-dur">12 min</span></div>
+        <div class="lesson"><span class="lesson-num">6.4</span><span class="lesson-title">Como monitorar seus resultados sem depender da balança</span><span class="lesson-dur">8 min</span></div>
+        <div class="lesson"><span class="lesson-num">6.5</span><span class="lesson-title">Manutenção para a vida toda — o protocolo de longo prazo</span><span class="lesson-dur">12 min</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOTALS -->
+  <div class="totals">
+    <div class="total-item">
+      <div class="total-value" style="color:var(--rose)">7</div>
+      <div class="total-label">Módulos</div>
+    </div>
+    <div class="total-item">
+      <div class="total-value" style="color:var(--gold)">41</div>
+      <div class="total-label">Aulas</div>
+    </div>
+    <div class="total-item">
+      <div class="total-value" style="color:var(--green)">~7h30</div>
+      <div class="total-label">Conteúdo gravado</div>
+    </div>
+    <div class="total-item">
+      <div class="total-value" style="color:#c4a0d4">8–9h</div>
+      <div class="total-label">Com introduções e extras</div>
+    </div>
+  </div>
+
+  <!-- BONUS -->
+  <div class="bonus-section">
+    <div class="bonus-title">Os <em>Bônus</em></div>
+    <p class="bonus-sub">Materiais que aumentam o valor percebido, reduzem objeções de compra e melhoram a conclusão do curso.</p>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <span class="bonus-icon">🛒</span>
+        <div class="bonus-name">Guia de Compras Antiinflamatório</div>
+        <div class="bonus-desc">Lista imprimível com todos os alimentos do protocolo organizados por categoria. Leva ao supermercado.</div>
+        <span class="bonus-badge">PDF Imprimível</span>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-icon">🍽️</span>
+        <div class="bonus-name">Livro de Receitas do Protocolo</div>
+        <div class="bonus-desc">30 receitas antiinflamatórias práticas organizadas por refeição. Um dos bônus de maior valor percebido.</div>
+        <span class="bonus-badge">E-book / PDF</span>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-icon">📅</span>
+        <div class="bonus-name">Planner de 90 Dias</div>
+        <div class="bonus-desc">Checklist semanal de implementação do protocolo. Mantém a aluna engajada e cria sensação de progresso visível.</div>
+        <span class="bonus-badge">PDF Imprimível</span>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-icon">🧪</span>
+        <div class="bonus-name">Guia de Suplementação</div>
+        <div class="bonus-desc">Quais suplementos têm evidência para lipedema, doses e como escolher. Baseado no protocolo da especialista.</div>
+        <span class="bonus-badge">PDF</span>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-icon">🎥</span>
+        <div class="bonus-name">Masterclass ao Vivo Mensal</div>
+        <div class="bonus-desc">Live mensal com a especialista para tirar dúvidas e aprofundar temas. Alto valor percebido e cria comunidade.</div>
+        <span class="bonus-badge">Live · Tier Superior</span>
+      </div>
+      <div class="bonus-card">
+        <span class="bonus-icon">💬</span>
+        <div class="bonus-name">Comunidade Privada</div>
+        <div class="bonus-desc">Grupo fechado de alunas para suporte mútuo, dúvidas e troca de resultados. Aumenta conclusão e depoimentos.</div>
+        <span class="bonus-badge">Grupo Fechado</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips">
+    <h3 class="tips-title">3 decisões que tornam isso uma <em>oferta milionária</em></h3>
+    <div class="tip">
+      <div class="tip-num">1</div>
+      <div class="tip-content">
+        <h4>Dê um nome próprio ao seu protocolo alimentar</h4>
+        <p>Não é "dieta antiinflamatória" — é o <em>Protocolo [Seu Nome]</em>. Isso cria propriedade intelectual, impossibilita comparação com concorrentes e eleva o valor percebido automaticamente.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">2</div>
+      <div class="tip-content">
+        <h4>O Módulo 4 precisa ser o mais prático do mercado</h4>
+        <p>Receitas reais, lista de compras, planner semanal. Quem conclui o Módulo 4 já sente resultado concreto — e vira depoimento espontâneo. A taxa de conclusão deste módulo define o sucesso do produto.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">3</div>
+      <div class="tip-content">
+        <h4>O Módulo 5 é o grande diferencial competitivo</h4>
+        <p>Nenhum curso genérico de alimentação fala de menopausa + lipedema, gestação + lipedema e hipotireoidismo + lipedema juntos. Isso sozinho justifica o preço premium e fecha compradoras que estavam em dúvida.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">Protocolo Lipedema · Guia de Gravação</div>
+  <div class="footer-note">Documento interno · Não compartilhar publicamente</div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.module-header').forEach(function (header) {
+      header.addEventListener('click', function (e) {
+        e.stopPropagation();
+        header.parentElement.classList.toggle('open');
+      });
+      header.addEventListener('touchend', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        header.parentElement.classList.toggle('open');
+      });
+    });
+  });
+</script>
+</body>
+</html>
